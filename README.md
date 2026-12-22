@@ -14,7 +14,7 @@ Interactive API documentation is served at **`http://localhost:4000/api/docs`** 
 | **Auth** | `POST /api/auth/register`, `POST /api/auth/login` | Account registration & email/username login returning JWT + user profile |
 | **Users** | `GET /api/users/me`, `PATCH /api/users/me`, `PATCH /api/users/me/settings`, `PATCH /api/users/me/password` | Authenticated user profile, workspace settings, unread count, password change |
 | **Projects** | `GET/POST /api/projects`, `GET/PATCH/DELETE /api/projects/:id` | CRUD for projects with computed task/budget/progress stats and auto-notifications |
-| **Tasks** | `GET/POST /api/tasks`, `GET/PATCH/DELETE /api/tasks/:id` | Paginated & filterable CRUD for tasks (`projectId`, `status`, `priority`, `search`) |
+| **Tasks** | `GET /api/tasks/ledger`, `GET/POST /api/tasks`, `GET/PATCH/DELETE /api/tasks/:id` | Paginated & filterable CRUD + bulk ledger endpoint (`2,500+` records) for performance profiling |
 | **Notifications** | `GET /api/notifications`, `PATCH /api/notifications/:id/read`, `PATCH /api/notifications/read-all`, `DELETE /api/notifications/:id` | User notification center with unread filtering and read state management |
 | **Analytics** | `GET /api/analytics/dashboard` (`?projectId=`) | KPI summary, status/priority distributions, project budget comparisons, 14-day timeline, recent tasks |
 
@@ -84,3 +84,4 @@ npm run start:dev
 | `npm run prisma:generate` | Generate Prisma 7 Client |
 | `npm run prisma:migrate` | Apply Prisma migrations (`prisma migrate dev`) |
 | `npm run prisma:seed` | Seed demo user, projects, tasks, and notifications |
+| `npm run prisma:seed:ledger` | Seed 2,500 realistic task ledger records for Assignment 2 profiling |

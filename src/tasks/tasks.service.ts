@@ -68,6 +68,53 @@ export class TasksService {
     };
   }
 
+  async findLedger(limit = 2500) {
+    const safeLimit = Math.min(Math.max(1, limit), 5000);
+
+    const [items, total] = await Promise.all([
+      this.prisma.task.findMany({
+        select: {
+          id: true,
+          projectId: true,
+          title: true,
+          status: true,
+          priority: true,
+          estimatedHours: true,
+          loggedHours: true,
+          cost: true,
+          tags: true,
+          dueDate: true,
+          createdAt: true,
+          project: {
+            select: {
+              id: true,
+              code: true,
+              name: true,
+            },
+          },
+          assignee: {
+            select: {
+              id: true,
+              fullName: true,
+              username: true,
+            },
+          },
+        },
+        orderBy: [{ createdAt: 'desc' }, { id: 'asc' }],
+        take: safeLimit,
+      }),
+      this.prisma.task.count(),
+    ]);
+
+    return {
+      items,
+      meta: {
+        total,
+        returned: items.length,
+      },
+    };
+  }
+
   async findOne(id: string) {
     const task = await this.prisma.task.findUnique({
       where: { id },
